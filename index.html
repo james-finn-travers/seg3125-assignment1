@@ -32,7 +32,7 @@
 
 
   <!-- Web Component Definition -->
-  <script>
+    <script>
     class ProjectCard extends HTMLElement {
       connectedCallback() {
         const template = document
@@ -44,14 +44,21 @@
         const title = template.querySelector(".card-title");
         const link = template.querySelector("a");
 
-        const projectName = this.getAttribute("project");
-
         img.src = this.getAttribute("image");
         img.alt = this.getAttribute("title");
 
         title.textContent = this.getAttribute("title");
 
-        link.href = `/${projectName}.html`;
+        // Support external links via an explicit `href` attribute.
+        const externalHref = this.getAttribute("href");
+        if (externalHref) {
+          link.href = externalHref;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        } else {
+          const projectName = this.getAttribute("project");
+          link.href = `/${projectName}.html`;
+        }
 
         this.appendChild(template);
       }
@@ -103,6 +110,7 @@
       image="images/memory_game.jpg"
       title="Memory Game"
       project="coming_soon"
+      href="https://seg3125assignment3.vercel.app/"
     ></project-card>
 
     <project-card
